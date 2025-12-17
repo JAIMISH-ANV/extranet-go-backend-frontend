@@ -1,0 +1,29 @@
+﻿Connecting to SFTP server: 43.228.178.14:3313
+SSH connection established successfully!
+SFTP client created successfully!
+Current working directory: /6405
+
+=== Listing root directory ===
+  [folder] CURRENCY
+  [folder] FNO
+  [folder] EQ
+
+=== Checking if 'Common' exists ===
+Cannot access 'Common': file does not exist
+
+=== Checking test path: 'Common/DEC-2025/16-12-2025' ===
+Normalized path: Common/DEC-2025/16-12-2025
+Cannot access 'Common/DEC-2025/16-12-2025': file does not exist
+
+=== Attempting to open file: 'Common/DEC-2025/16-12-2025/BSERISK_Delta_20251216-00.csv' ===
+FAILED to open file: file does not exist
+
+=== Trying alternative paths ===
+Trying: /Common/DEC-2025/16-12-2025/BSERISK_Delta_20251216-00.csv ... FAILED: file does not exist
+Trying: ./Common/DEC-2025/16-12-2025/BSERISK_Delta_20251216-00.csv ... FAILED: file does not exist
+Trying: Common/DEC-2025/16-12-2025/BSERISK_Delta_20251216-00.csv ... FAILED: file does not exist
+
+=== Attempting to open zip file: 'Common/DEC-2025/16-12-2025/BSERISK20251216-01.zip' ===
+FAILED to open file: file does not exist
+
+=== TEST COMPLETE ===

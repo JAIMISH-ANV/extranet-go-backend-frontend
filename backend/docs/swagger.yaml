@@ -1,0 +1,354 @@
+basePath: /api/v1
+definitions:
+  errors.ErrorCode:
+    enum:
+    - BAD_REQUEST
+    - UNAUTHORIZED
+    - FORBIDDEN
+    - NOT_FOUND
+    - VALIDATION_ERROR
+    - RATE_LIMIT_EXCEEDED
+    - INTERNAL_ERROR
+    - SERVICE_UNAVAILABLE
+    - DATABASE_ERROR
+    - EXTERNAL_API_ERROR
+    - TOKEN_EXPIRED
+    - TOKEN_REFRESH_FAILED
+    type: string
+    x-enum-varnames:
+    - ErrCodeBadRequest
+    - ErrCodeUnauthorized
+    - ErrCodeForbidden
+    - ErrCodeNotFound
+    - ErrCodeValidation
+    - ErrCodeRateLimitExceeded
+    - ErrCodeInternal
+    - ErrCodeServiceUnavailable
+    - ErrCodeDatabaseError
+    - ErrCodeExternalAPIError
+    - ErrCodeTokenExpired
+    - ErrCodeTokenRefreshFailed
+  handlers.APIResponse:
+    properties:
+      data: {}
+      message:
+        type: string
+      status:
+        type: string
+    type: object
+  handlers.BrowseSFTPRequest:
+    properties:
+      path:
+        description: Allow empty string for root directory
+        type: string
+    type: object
+  handlers.ErrorDetails:
+    properties:
+      code:
+        $ref: '#/definitions/errors.ErrorCode'
+      details:
+        type: string
+      message:
+        type: string
+      meta:
+        additionalProperties: true
+        type: object
+    type: object
+  handlers.ErrorResponse:
+    properties:
+      error:
+        $ref: '#/definitions/handlers.ErrorDetails'
+      request_id:
+        type: string
+      status:
+        type: string
+      timestamp:
+        type: string
+    type: object
+  handlers.ListFilesRequest:
+    properties:
+      outer:
+        type: string
+      page:
+        description: Optional pagination
+        type: integer
+      path:
+        description: Optional, can be empty string
+        type: string
+      per_page:
+        description: Optional pagination
+        type: integer
+      segment:
+        type: string
+    required:
+    - outer
+    - segment
+    type: object
+  handlers.SuccessResponse:
+    properties:
+      data: {}
+      message:
+        type: string
+      meta:
+        additionalProperties: true
+        type: object
+      request_id:
+        type: string
+      status:
+        type: string
+      timestamp:
+        type: string
+    type: object
+host: 192.168.119.188:8085
+info:
+  contact:
+    email: support@example.com
+    name: API Support
+  description: High-performance Go implementation of NSE Extranet and SFTP utilities
+  license:
+    name: Internal Use Only
+  termsOfService: http://swagger.io/terms/
+  title: NSE Extranet API
+  version: "1.0"
+paths:
+  /bhavcopy/fetch:
+    get:
+      description: Retrieve processed BhavCopy data based on flag parameter
+      parameters:
+      - description: Fetch flag
+        in: query
+        name: flag
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: BhavCopy data fetched successfully
+          schema:
+            $ref: '#/definitions/handlers.APIResponse'
+        "400":
+          description: Flag parameter is required
+          schema:
+            $ref: '#/definitions/handlers.APIResponse'
+        "500":
+          description: Failed to fetch BhavCopy data
+          schema:
+            $ref: '#/definitions/handlers.APIResponse'
+      security:
+      - Bearer: []
+      summary: Fetch BhavCopy data
+      tags:
+      - BhavCopy
+  /bhavcopy/process:
+    get:
+      description: Process BhavCopy data based on flag parameter
+      parameters:
+      - description: Processing flag
+        in: query
+        name: flag
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: BhavCopy processed successfully
+          schema:
+            $ref: '#/definitions/handlers.APIResponse'
+        "400":
+          description: Flag parameter is required
+          schema:
+            $ref: '#/definitions/handlers.APIResponse'
+        "500":
+          description: Failed to process BhavCopy data
+          schema:
+            $ref: '#/definitions/handlers.APIResponse'
+      security:
+      - Bearer: []
+      summary: Process BhavCopy data
+      tags:
+      - BhavCopy
+  /extranet/download:
+    get:
+      description: Download a specific file from NSE Extranet by fileId or path+file_name
+      parameters:
+      - description: File path
+        in: query
+        name: path
+        type: string
+      - description: File name
+        in: query
+        name: file_name
+        type: string
+      produces:
+      - application/octet-stream
+      responses:
+        "200":
+          description: File content
+          schema:
+            type: file
+        "400":
+          description: File ID is required
+          schema:
+            $ref: '#/definitions/handlers.APIResponse'
+        "500":
+          description: Internal server error
+      summary: Download file from NSE Extranet
+      tags:
+      - Extranet
+  /extranet/download/{fileId}:
+    get:
+      description: Download a specific file from NSE Extranet by fileId or path+file_name
+      parameters:
+      - description: File ID (path with filename)
+        in: path
+        name: fileId
+        type: string
+      - description: File path
+        in: query
+        name: path
+        type: string
+      - description: File name
+        in: query
+        name: file_name
+        type: string
+      produces:
+      - application/octet-stream
+      responses:
+        "200":
+          description: File content
+          schema:
+            type: file
+        "400":
+          description: File ID is required
+          schema:
+            $ref: '#/definitions/handlers.APIResponse'
+        "500":
+          description: Internal server error
+      summary: Download file from NSE Extranet
+      tags:
+      - Extranet
+  /extranet/files:
+    post:
+      consumes:
+      - application/json
+      description: Fetch list of files from NSE Extranet based on outer, segment,
+        and path
+      parameters:
+      - description: Request body with outer, segment, and path
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.ListFilesRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Files fetched successfully
+          schema:
+            $ref: '#/definitions/handlers.SuccessResponse'
+        "400":
+          description: Invalid request payload
+          schema:
+            $ref: '#/definitions/handlers.ErrorResponse'
+        "500":
+          description: Failed to fetch files from NSE Extranet
+          schema:
+            $ref: '#/definitions/handlers.ErrorResponse'
+      summary: List NSE Extranet files
+      tags:
+      - Extranet
+  /health:
+    get:
+      description: Check the health status of the API and its dependencies
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Service is healthy
+          schema:
+            additionalProperties: true
+            type: object
+        "503":
+          description: Service is unhealthy
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Health check endpoint
+      tags:
+      - System
+  /sftp/browse:
+    post:
+      consumes:
+      - application/json
+      description: List files and directories in a specific SFTP path
+      parameters:
+      - description: Path to browse
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.BrowseSFTPRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Directory listed successfully
+          schema:
+            $ref: '#/definitions/handlers.APIResponse'
+        "400":
+          description: Invalid request payload
+          schema:
+            $ref: '#/definitions/handlers.APIResponse'
+        "500":
+          description: Failed to browse directory
+          schema:
+            $ref: '#/definitions/handlers.APIResponse'
+      security:
+      - Bearer: []
+      summary: Browse SFTP directory
+      tags:
+      - SFTP
+  /sftp/download:
+    get:
+      description: Download a specific file from SFTP server
+      parameters:
+      - description: File path
+        in: query
+        name: path
+        required: true
+        type: string
+      - description: File name
+        in: query
+        name: file_name
+        required: true
+        type: string
+      produces:
+      - application/octet-stream
+      responses:
+        "200":
+          description: File content
+          schema:
+            type: file
+        "400":
+          description: Invalid request parameters
+          schema:
+            $ref: '#/definitions/handlers.APIResponse'
+        "500":
+          description: Failed to download file
+          schema:
+            $ref: '#/definitions/handlers.APIResponse'
+      security:
+      - Bearer: []
+      summary: Download file from SFTP
+      tags:
+      - SFTP
+securityDefinitions:
+  Bearer:
+    description: Type "Bearer" followed by a space and JWT token.
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

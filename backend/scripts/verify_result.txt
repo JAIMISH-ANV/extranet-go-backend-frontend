@@ -1,0 +1,21 @@
+﻿Connecting to SFTP server: 43.228.178.14:3313
+SSH connection established successfully!
+SFTP client created successfully!
+
+=== Testing Download with FIXED path ===
+Path: FNO/Common/DEC-2025/16-12-2025
+FileName: BSERISK_Delta_20251216-00.csv
+Full Path: FNO/Common/DEC-2025/16-12-2025/BSERISK_Delta_20251216-00.csv
+
+Γ£à SUCCESS! File opened successfully
+   File size: 6476576 bytes (6.18 MB)
+   First 1024 bytes of content:
+   ------------------------------------------------------------
+   BusinessDate,Symbol,ContractExpiryDate,StrikePrice,OptionType,DeltaFactor
+16-12-2025,BKNF,30-12-2025,0,F,1.00000000
+16-12-2025,BKNF,27-01-2026,0,F,1.00000000
+16-12-2025,BKNF,24-02-2026,0,F,1.000000...
+   ------------------------------------------------------------
+
+Γ£à VERIFICATION COMPLETE: SFTP download works correctly!
+   The fix (keeping segment prefix in path) is correct.

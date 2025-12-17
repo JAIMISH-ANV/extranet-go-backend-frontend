@@ -1,0 +1,45 @@
+﻿Connecting to SFTP server: 43.228.178.14:3313
+SSH connection established successfully!
+SFTP client created successfully!
+Current working directory: /6405
+
+=== Listing '.' ===
+  [DIR ] CURRENCY (size: 39)
+  [DIR ] FNO (size: 51)
+  [DIR ] EQ (size: 39)
+
+=== Listing 'CURRENCY' ===
+  [DIR ] Common (size: 50)
+  [DIR ] Transaction (size: 50)
+
+=== Listing 'FNO' ===
+  [DIR ] Common (size: 50)
+  [DIR ] Transaction (size: 50)
+
+=== Listing 'EQ' ===
+  [DIR ] Common (size: 50)
+  [DIR ] Transaction (size: 50)
+
+=== Searching for 'Common' or 'BSE' related directories ===
+  Checking: CURRENCY/Common
+    - CURRENCY/Common/NOV-2025
+    - CURRENCY/Common/DEC-2025
+  Checking: CURRENCY/Transaction
+    - CURRENCY/Transaction/DEC-2025
+    - CURRENCY/Transaction/NOV-2025
+  Checking: FNO/Common
+    - FNO/Common/NOV-2025
+    - FNO/Common/DEC-2025
+  Checking: FNO/Transaction
+    - FNO/Transaction/NOV-2025
+    - FNO/Transaction/DEC-2025
+  Checking: EQ/Common
+    - EQ/Common/DEC-2025
+    - EQ/Common/NOV-2025
+  Checking: EQ/Transaction
+    - EQ/Transaction/DEC-2025
+    - EQ/Transaction/NOV-2025
+
+=== Looking for date folders (DEC-2025 pattern) ===
+
+=== EXPLORATION COMPLETE ===

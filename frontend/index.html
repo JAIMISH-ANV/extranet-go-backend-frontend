@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NSE Extranet File Browser</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 { font-size: 24px; }
+
+        .config-bar {
+            background: #f8f9fa;
+            padding: 15px 30px;
+            border-bottom: 2px solid #e0e0e0;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .config-bar input, .config-bar select {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .breadcrumb {
+            background: white;
+            padding: 15px 30px;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .breadcrumb span {
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .breadcrumb span:hover {
+            background: #f5f5f5;
+            color: #2196f3;
+        }
+
+        .main-content { padding: 30px; }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #2196f3;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1976d2;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: #4caf50;
+            color: white;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #2196f3;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .folders-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .folder-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }        .folder-card:hover {
+            border-color: #2196f3;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .file-card {
+            border-color: #4caf50;
+            background: linear-gradient(135deg, #ffffff 0%, #f1f8f4 100%);
+        }
+
+        .file-card:hover {
+            border-color: #4caf50;
+            background: linear-gradient(135deg, #f1f8f4 0%, #e8f5e9 100%);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(76, 175, 80, 0.2);
+        }
+
+        .folder-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .folder-name {
+            font-weight: 600;
+            color: #333;
+            word-break: break-word;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        thead {
+            background: #f8f9fa;
+        }
+
+        th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        .download-btn {
+            background: #4caf50;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .download-btn:hover {
+            background: #45a049;
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .error { background: #ffebee; color: #c62828; border-left: 4px solid #c62828; }
+        .success { background: #e8f5e9; color: #2e7d32; border-left: 4px solid #2e7d32; }
+
+        .stats {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            flex: 1;
+            background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            font-size: 32px;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📁 NSE Extranet File Browser</h1>
+            <div id="userInfo">Not connected</div>
+        </div>
+
+        <div class="config-bar">
+            <label>Backend URL:</label>
+            <input type="text" id="apiUrl" value="http://localhost:8080" style="width: 250px;">
+            
+            <label>Outer:</label>
+            <select id="outerSelect" onchange="resetToRoot()">
+                <option value="common">Common</option>
+                <option value="member">Member</option>
+            </select>
+            
+            <button class="btn btn-primary" onclick="testConnection()">Test Connection</button>
+            <button class="btn btn-success" onclick="refreshCurrentView()">🔄 Refresh</button>
+        </div>
+
+        <div class="breadcrumb" id="breadcrumb">
+            <span onclick="navigateTo('')">🏠 Home</span>
+        </div>
+
+        <div class="main-content">
+            <div id="messageArea"></div>
+
+            <div class="stats" id="stats" style="display: none;">
+                <div class="stat-card">
+                    <h3 id="folderCount">0</h3>
+                    <p>Folders</p>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);">
+                    <h3 id="fileCount">0</h3>
+                    <p>Files</p>
+                </div>
+            </div>
+
+            <div id="loadingIndicator" class="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Loading files...</p>
+            </div>
+
+            <div id="foldersSection">
+                <div class="folders-grid" id="foldersGrid"></div>
+            </div>
+
+            <div id="filesSection" style="display: none;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>File Name</th>
+                            <th>Type</th>
+                            <th>Last Updated</th>
+                            <th>Size</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="filesTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let state = {
+            apiUrl: 'http://localhost:8080',
+            outer: 'common',
+            segment: '',
+            path: '',
+            breadcrumbs: [{name: 'Home', segment: '', path: ''}],
+            allFolders: [],
+            allFiles: []
+        };
+
+        document.addEventListener('DOMContentLoaded', loadInitialView);
+
+        function showMessage(message, type = 'error') {
+            const messageArea = document.getElementById('messageArea');
+            messageArea.innerHTML = `<div class="message ${type}">${message}</div>`;
+            setTimeout(() => { messageArea.innerHTML = ''; }, 5000);
+        }
+
+        function showLoading(show) {
+            document.getElementById('loadingIndicator').style.display = show ? 'block' : 'none';
+        }
+
+        async function testConnection() {
+            showLoading(true);
+            try {
+                const response = await fetch(`${document.getElementById('apiUrl').value}/health`);
+                const data = await response.json();
+                if (response.ok) {
+                    showMessage(`✅ Connected! Status: ${data.status} | Version: ${data.version}`, 'success');
+                    document.getElementById('userInfo').textContent = `Connected | ${data.version}`;
+                }
+            } catch (error) {
+                showMessage(`❌ Connection failed: ${error.message}`);
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        function loadInitialView() {
+            const grid = document.getElementById('foldersGrid');
+            grid.innerHTML = `
+                <div class="folder-card" onclick="selectSegment('CM')">
+                    <div class="folder-icon">📊</div>
+                    <div class="folder-name">CM</div>
+                </div>
+                <div class="folder-card" onclick="selectSegment('FO')">
+                    <div class="folder-icon">📈</div>
+                    <div class="folder-name">FO</div>
+                </div>
+                <div class="folder-card" onclick="selectSegment('CD')">
+                    <div class="folder-icon">💱</div>
+                    <div class="folder-name">CD</div>
+                </div>
+                <div class="folder-card" onclick="selectSegment('CO')">
+                    <div class="folder-icon">🌾</div>
+                    <div class="folder-name">CO</div>
+                </div>
+                <div class="folder-card" onclick="selectSegment('SLB')">
+                    <div class="folder-icon">🔄</div>
+                    <div class="folder-name">SLB</div>
+                </div>
+                <div class="folder-card" onclick="selectSegment('MFSS')">
+                    <div class="folder-icon">💼</div>
+                    <div class="folder-name">MFSS</div>
+                </div>
+                <div class="folder-card" onclick="selectSegment('DEBT')">
+                    <div class="folder-icon">📄</div>
+                    <div class="folder-name">DEBT</div>
+                </div>
+                <div class="folder-card" onclick="selectSegment('WDM')">
+                    <div class="folder-icon">💧</div>
+                    <div class="folder-name">WDM</div>
+                </div>
+            `;
+        }
+
+        function selectSegment(segment) {
+            state.segment = segment;
+            state.path = '';
+            state.breadcrumbs = [
+                {name: 'Home', segment: '', path: ''},
+                {name: segment, segment: segment, path: ''}
+            ];
+            fetchFiles();
+        }
+
+        async function fetchFiles() {
+            if (!state.segment) return;
+
+            showLoading(true);
+            try {
+                const apiUrl = document.getElementById('apiUrl').value;
+                const response = await fetch(`${apiUrl}/api/v1/extranet/files`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        outer: document.getElementById('outerSelect').value,
+                        segment: state.segment,
+                        path: state.path
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }                const result = await response.json();
+                console.log('API Response:', result);                if (result.status === 'success' && result.data) {
+                    // Use the is_folder field from backend to distinguish folders from files
+                    state.allFolders = result.data.filter(item => item.is_folder === true);
+                    
+                    state.allFiles = result.data.filter(item => item.is_folder === false);
+                    
+                    renderView();
+                    showMessage(`✅ Loaded ${state.allFolders.length} folders, ${state.allFiles.length} files`, 'success');
+                } else {
+                    showMessage(`❌ ${result.message || 'Failed to load files'}`);
+                }
+            } catch (error) {
+                // Handle 404 gracefully - likely trying to browse a file as folder
+                if (error.message.includes('404')) {
+                    showMessage(`⚠️ Path not found. This might be a file, not a folder. Going back...`, 'warning');
+                    // Go back to parent folder
+                    if (state.breadcrumbs.length > 1) {
+                        state.breadcrumbs.pop();
+                        const parent = state.breadcrumbs[state.breadcrumbs.length - 1];
+                        state.path = parent.path;
+                        setTimeout(() => fetchFiles(), 1500);
+                    }
+                } else {
+                    showMessage(`❌ Error: ${error.message}`);
+                }
+                console.error('Fetch error:', error);
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        function renderView() {
+            updateBreadcrumb();
+            updateStats();
+            renderFolders();
+            renderFiles();
+        }
+
+        function updateBreadcrumb() {
+            document.getElementById('breadcrumb').innerHTML = state.breadcrumbs.map((crumb, i) => {
+                const isLast = i === state.breadcrumbs.length - 1;
+                return `<span onclick="navigateToCrumb(${i})" style="${isLast ? 'font-weight:600;color:#2196f3' : ''}">${crumb.name}</span>`;
+            }).join(' <span style="color:#ccc">›</span> ');
+        }
+
+        function updateStats() {
+            document.getElementById('stats').style.display = 'flex';
+            document.getElementById('folderCount').textContent = state.allFolders.length;
+            document.getElementById('fileCount').textContent = state.allFiles.length;
+        }        function renderFolders() {
+            const grid = document.getElementById('foldersGrid');
+            if (state.allFolders.length === 0) {
+                grid.innerHTML = '';
+                return;
+            }
+            
+            grid.innerHTML = state.allFolders.map(folder => {
+                return `
+                    <div class="folder-card" onclick='openFolder("${folder.name}")'>
+                        <div class="folder-icon">📁</div>
+                        <div class="folder-name">${folder.name}</div>
+                    </div>
+                `;
+            }).join('');
+        }        function renderFiles() {
+            const tbody = document.getElementById('filesTableBody');
+            const section = document.getElementById('filesSection');
+            
+            if (state.allFiles.length === 0) {
+                section.style.display = 'none';
+                return;
+            }
+
+            // Helper function to get file icon based on extension
+            const getFileIcon = (name) => {
+                const lowerName = name.toLowerCase();
+                if (lowerName.endsWith('.csv')) return '📊 CSV';
+                if (lowerName.endsWith('.txt')) return '📝 Text';
+                if (lowerName.endsWith('.xls') || lowerName.endsWith('.xlsx')) return '📈 Excel';
+                if (lowerName.endsWith('.pdf')) return '📕 PDF';
+                if (lowerName.endsWith('.zip') || lowerName.endsWith('.gz')) return '🗜️ Archive';
+                if (lowerName.endsWith('.dat')) return '💾 Data';
+                if (lowerName.endsWith('.xml')) return '⚙️ XML';
+                if (lowerName.endsWith('.json')) return '⚙️ JSON';
+                if (lowerName.endsWith('.html') || lowerName.endsWith('.htm')) return '🌐 HTML';
+                return '📄 File';
+            };
+
+            section.style.display = 'block';
+            tbody.innerHTML = state.allFiles.map(file => `
+                <tr>
+                    <td>${file.name}</td>
+                    <td>${getFileIcon(file.name)}</td>
+                    <td>${formatDate(file.lastUpdated)}</td>
+                    <td>${formatSize(file.size)}</td>
+                    <td>
+                        <button class="download-btn" onclick='downloadFile("${file.name}")'>⬇️ Download</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function openFolder(folderName) {
+            state.path = state.path + folderName + '/';
+            state.breadcrumbs.push({
+                name: folderName,
+                segment: state.segment,
+                path: state.path
+            });
+            fetchFiles();
+        }
+
+        function navigateToCrumb(index) {
+            const crumb = state.breadcrumbs[index];
+            state.segment = crumb.segment;
+            state.path = crumb.path;
+            state.breadcrumbs = state.breadcrumbs.slice(0, index + 1);
+
+            if (!state.segment) {
+                loadInitialView();
+            } else {
+                fetchFiles();
+            }
+        }
+
+        function navigateTo(path) {
+            state.path = path;
+            state.segment = '';
+            state.breadcrumbs = [{name: 'Home', segment: '', path: ''}];
+            loadInitialView();
+        }
+
+        function downloadFile(fileName) {
+            const apiUrl = document.getElementById('apiUrl').value;
+            const outer = document.getElementById('outerSelect').value;
+            const fullPath = `${outer}/${state.segment}/${state.path}${fileName}`;
+            const url = `${apiUrl}/api/v1/extranet/download/${encodeURIComponent(fullPath)}`;
+            
+            showMessage(`📥 Downloading: ${fileName}...`, 'success');
+            window.open(url, '_blank');
+        }
+
+        function refreshCurrentView() {
+            if (state.segment) {
+                fetchFiles();
+            } else {
+                loadInitialView();
+            }
+        }
+
+        function resetToRoot() {
+            state.outer = document.getElementById('outerSelect').value;
+            navigateTo('');
+        }
+
+        function formatDate(dateStr) {
+            if (!dateStr) return 'N/A';
+            return new Date(dateStr).toLocaleString('en-IN');
+        }
+
+        function formatSize(bytes) {
+            if (!bytes) return '';
+            const mb = bytes / (1024 * 1024);
+            return mb > 1 ? `${mb.toFixed(2)} MB` : `${(bytes / 1024).toFixed(2)} KB`;
+        }
+    </script>
+</body>
+</html>

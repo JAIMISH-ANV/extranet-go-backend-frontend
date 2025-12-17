@@ -1,0 +1,9 @@
+{
+  "name": "extranet-frontend-wrapper",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix ./frontend-react run dev",
+    "start": "npm --prefix ./frontend-react run start"
+  }
+}

@@ -1,0 +1,554 @@
+{
+    "info": {
+        "_postman_id": "extranet-go-api-collection",
+        "name": "Extranet Go API",
+        "description": "Complete API collection for Extranet Go backend - includes NSE Extranet, BSE SFTP, BhavCopy endpoints",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://192.168.119.188:8085"
+        }
+    ],
+    "item": [
+        {
+            "name": "Health",
+            "item": [
+                {
+                    "name": "Health Check",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/health",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "health"
+                            ]
+                        },
+                        "description": "Check server health and dependency status"
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "SFTP (BSE)",
+            "description": "BSE SFTP file operations",
+            "item": [
+                {
+                    "name": "Browse Root Directory",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"path\": \"\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/sftp/browse?api_type=erp",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "sftp",
+                                "browse"
+                            ],
+                            "query": [
+                                {
+                                    "key": "api_type",
+                                    "value": "erp",
+                                    "description": "Authentication bypass for development"
+                                }
+                            ]
+                        },
+                        "description": "List root directories (CURRENCY, FNO, EQ)"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Browse FNO Segment",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"path\": \"FNO\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/sftp/browse?api_type=erp",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "sftp",
+                                "browse"
+                            ],
+                            "query": [
+                                {
+                                    "key": "api_type",
+                                    "value": "erp"
+                                }
+                            ]
+                        },
+                        "description": "List directories in FNO segment (Common, Transaction)"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Browse FNO/Common",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"path\": \"FNO/Common\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/sftp/browse?api_type=erp",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "sftp",
+                                "browse"
+                            ],
+                            "query": [
+                                {
+                                    "key": "api_type",
+                                    "value": "erp"
+                                }
+                            ]
+                        },
+                        "description": "List month folders in FNO/Common"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Browse FNO Common DEC-2025",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"path\": \"FNO/Common/DEC-2025\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/sftp/browse?api_type=erp",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "sftp",
+                                "browse"
+                            ],
+                            "query": [
+                                {
+                                    "key": "api_type",
+                                    "value": "erp"
+                                }
+                            ]
+                        },
+                        "description": "List date folders in FNO/Common/DEC-2025"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Browse FNO Common Date Folder",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"path\": \"FNO/Common/DEC-2025/17-12-2025\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/sftp/browse?api_type=erp",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "sftp",
+                                "browse"
+                            ],
+                            "query": [
+                                {
+                                    "key": "api_type",
+                                    "value": "erp"
+                                }
+                            ]
+                        },
+                        "description": "List files in FNO/Common/DEC-2025/17-12-2025 - contains BSE RISK files"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Download BSE RISK CSV File",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/sftp/download?api_type=erp&path=FNO/Common/DEC-2025/17-12-2025&file_name=BSERISK_Delta_20251217-00.csv",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "sftp",
+                                "download"
+                            ],
+                            "query": [
+                                {
+                                    "key": "api_type",
+                                    "value": "erp",
+                                    "description": "Authentication type"
+                                },
+                                {
+                                    "key": "path",
+                                    "value": "FNO/Common/DEC-2025/17-12-2025",
+                                    "description": "Full path including segment (FNO, EQ, CURRENCY)"
+                                },
+                                {
+                                    "key": "file_name",
+                                    "value": "BSERISK_Delta_20251217-00.csv",
+                                    "description": "File to download"
+                                }
+                            ]
+                        },
+                        "description": "Download BSE RISK Delta CSV file - will trigger file download"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Download BSE RISK ZIP File",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/sftp/download?api_type=erp&path=FNO/Common/DEC-2025/17-12-2025&file_name=BSERISK20251217-00.zip",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "sftp",
+                                "download"
+                            ],
+                            "query": [
+                                {
+                                    "key": "api_type",
+                                    "value": "erp"
+                                },
+                                {
+                                    "key": "path",
+                                    "value": "FNO/Common/DEC-2025/17-12-2025"
+                                },
+                                {
+                                    "key": "file_name",
+                                    "value": "BSERISK20251217-00.zip"
+                                }
+                            ]
+                        },
+                        "description": "Download BSE RISK ZIP file"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Browse CURRENCY Segment",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"path\": \"CURRENCY/Common/DEC-2025/17-12-2025\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/sftp/browse?api_type=erp",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "sftp",
+                                "browse"
+                            ],
+                            "query": [
+                                {
+                                    "key": "api_type",
+                                    "value": "erp"
+                                }
+                            ]
+                        },
+                        "description": "Browse CURRENCY segment files"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Download CURRENCY File",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/sftp/download?api_type=erp&path=CURRENCY/Common/DEC-2025/17-12-2025&file_name=BSECDXRISK20251217-00.zip",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "sftp",
+                                "download"
+                            ],
+                            "query": [
+                                {
+                                    "key": "api_type",
+                                    "value": "erp"
+                                },
+                                {
+                                    "key": "path",
+                                    "value": "CURRENCY/Common/DEC-2025/17-12-2025"
+                                },
+                                {
+                                    "key": "file_name",
+                                    "value": "BSECDXRISK20251217-00.zip"
+                                }
+                            ]
+                        },
+                        "description": "Download BSE CDX RISK file from CURRENCY segment"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Browse EQ Segment",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"path\": \"EQ/Common/DEC-2025/16-12-2025\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/sftp/browse?api_type=erp",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "sftp",
+                                "browse"
+                            ],
+                            "query": [
+                                {
+                                    "key": "api_type",
+                                    "value": "erp"
+                                }
+                            ]
+                        },
+                        "description": "Browse EQ (Equity) segment files"
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "NSE Extranet",
+            "description": "NSE Extranet file operations",
+            "item": [
+                {
+                    "name": "List NSE Extranet Files",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"outer\": \"COMMON\",\n    \"segment\": \"NSE\",\n    \"path\": \"\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/extranet/files?api_type=erp",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "extranet",
+                                "files"
+                            ],
+                            "query": [
+                                {
+                                    "key": "api_type",
+                                    "value": "erp"
+                                }
+                            ]
+                        },
+                        "description": "List files from NSE Extranet"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Download NSE Extranet File",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/extranet/download?api_type=erp&path=COMMON/NSE&file_name=example.csv",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "extranet",
+                                "download"
+                            ],
+                            "query": [
+                                {
+                                    "key": "api_type",
+                                    "value": "erp"
+                                },
+                                {
+                                    "key": "path",
+                                    "value": "COMMON/NSE"
+                                },
+                                {
+                                    "key": "file_name",
+                                    "value": "example.csv"
+                                }
+                            ]
+                        },
+                        "description": "Download file from NSE Extranet"
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "BhavCopy",
+            "description": "BhavCopy data operations",
+            "item": [
+                {
+                    "name": "Process BhavCopy",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/bhavcopy/process?api_type=erp&flag=NSE",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "bhavcopy",
+                                "process"
+                            ],
+                            "query": [
+                                {
+                                    "key": "api_type",
+                                    "value": "erp"
+                                },
+                                {
+                                    "key": "flag",
+                                    "value": "NSE",
+                                    "description": "Flag: NSE, BSE, etc."
+                                }
+                            ]
+                        },
+                        "description": "Process and store BhavCopy data"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Fetch BhavCopy",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/v1/bhavcopy/fetch?api_type=erp&flag=NSE",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v1",
+                                "bhavcopy",
+                                "fetch"
+                            ],
+                            "query": [
+                                {
+                                    "key": "api_type",
+                                    "value": "erp"
+                                },
+                                {
+                                    "key": "flag",
+                                    "value": "NSE"
+                                }
+                            ]
+                        },
+                        "description": "Fetch stored BhavCopy data"
+                    },
+                    "response": []
+                }
+            ]
+        }
+    ]
+}
