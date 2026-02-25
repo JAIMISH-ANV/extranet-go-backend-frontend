@@ -96,7 +96,7 @@ sftp:
   host: "43.228.178.14"
   port: 3313
   username: "aspl6405"
-  password: "Arham@#2025"  # Move to environment variable in production
+  password: "Mehta@#258"  # Move to environment variable in production
   max_conns: 10
   idle_timeout: "5m"
   timeout: "30s"

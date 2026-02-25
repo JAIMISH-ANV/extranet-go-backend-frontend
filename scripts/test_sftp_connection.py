@@ -8,7 +8,7 @@ Configuration from config.ini:
 HOSTNAME = 43.228.178.14
 PORT = 3313
 USERNAME = aspl6405
-PASSWORD = Arham@#2025
+PASSWORD = Mehta@#258
 """
 
 import paramiko
@@ -20,7 +20,7 @@ from datetime import datetime
 SFTP_HOST = "43.228.178.14"
 SFTP_PORT = 3313
 SFTP_USERNAME = "aspl6405"
-SFTP_PASSWORD = "Arham@#2025"
+SFTP_PASSWORD = "Mehta@#258"
 
 def connect_sftp():
     """

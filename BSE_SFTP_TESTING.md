@@ -12,7 +12,7 @@ Based on the working Python implementation:
 HOSTNAME = 43.228.178.14
 PORT = 3313
 USERNAME = aspl6405
-PASSWORD = Arham@#2025
+PASSWORD = Mehta@#258
 ```
 
 ## Python Reference Implementation

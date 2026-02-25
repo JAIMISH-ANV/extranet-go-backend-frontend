@@ -7,6 +7,7 @@ import (
 	"extranet-go/internal/pkg/logger"
 	"fmt"
 	"io"
+	"time"
 
 	_ "github.com/denisenkom/go-mssqldb"
 	"github.com/go-redis/redis/v8"
@@ -86,10 +87,13 @@ func initDatabase(cfg *config.Config) (*sql.DB, error) {
 
 func initRedis(cfg *config.Config) *redis.Client {
 	return redis.NewClient(&redis.Options{
-		Addr:     fmt.Sprintf("%s:%d", cfg.Redis.Host, cfg.Redis.Port),
-		Password: cfg.Redis.Password,
-		DB:       cfg.Redis.DB,
-		PoolSize: cfg.Redis.PoolSize,
+		Addr:         fmt.Sprintf("%s:%d", cfg.Redis.Host, cfg.Redis.Port),
+		Password:     cfg.Redis.Password,
+		DB:           cfg.Redis.DB,
+		PoolSize:     cfg.Redis.PoolSize,
+		DialTimeout:  2 * time.Second,
+		ReadTimeout:  2 * time.Second,
+		WriteTimeout: 2 * time.Second,
 	})
 }
 

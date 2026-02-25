@@ -17,11 +17,11 @@ func main() {
 	host := "43.228.178.14"
 	port := 3313
 	username := "aspl6405"
-	password := "Arham@#2025"
+	password := "Mehta@#258"
 
 	// Test with FIXED path (including segment)
-	testPath := "FNO/Common/DEC-2025/16-12-2025"
-	testFileName := "BSERISK_Delta_20251216-00.csv"
+	testPath := "FNO/Common/DEC-2025/23-12-2025"
+	testFileName := "BSERISK_Delta_20251223-00.csv"
 
 	// SSH client configuration
 	config := &ssh.ClientConfig{

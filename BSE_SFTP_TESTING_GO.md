@@ -10,7 +10,7 @@ This document provides information about testing the BSE SFTP connection using o
 Host: 43.228.178.14
 Port: 3313
 Username: aspl6405
-Password: Arham@#2025
+Password: Mehta@#258
 ```
 
 ### Security Notes
@@ -208,7 +208,7 @@ sftp:
   host: "43.228.178.14"
   port: 3313
   username: "aspl6405"
-  password: "Arham@#2025"
+  password: "Mehta@#258"
   max_conns: 10
   idle_timeout: "5m"
   timeout: "30s"

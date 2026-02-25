@@ -220,10 +220,22 @@ func (r *extranetRepository) ListFiles(ctx context.Context, outer, segment, path
 			if resp != nil {
 				resp.Body.Close()
 			}
+
+			// If context is canceled or deadline exceeded, don't retry
+			if ctx.Err() != nil {
+				return nil, fmt.Errorf("request aborted: %w", ctx.Err())
+			}
+
 			if attempt < r.config.Extranet.MaxRetries-1 {
 				r.logger.Infow("Retrying after delay due to error", "delay", r.config.Extranet.RetryDelay)
-				time.Sleep(r.config.Extranet.RetryDelay)
-				continue
+
+				// Wait for retry delay, but respect context cancellation
+				select {
+				case <-time.After(r.config.Extranet.RetryDelay):
+					continue
+				case <-ctx.Done():
+					return nil, ctx.Err()
+				}
 			}
 			return nil, fmt.Errorf("failed to fetch files after %d attempts: %w", r.config.Extranet.MaxRetries, err)
 		}
@@ -471,10 +483,20 @@ func (r *extranetRepository) DownloadFile(ctx context.Context, fileID string, wr
 				"attempt", attempt+1,
 				"timeout", downloadTimeout,
 				"fileSize", fileSize)
+
+			// If context is canceled or deadline exceeded, don't retry
+			if ctx.Err() != nil {
+				return fmt.Errorf("download aborted: %w", ctx.Err())
+			}
+
 			if attempt < r.config.Extranet.MaxRetries-1 {
 				// Brief delay before retry (2 seconds - not immediate, give server rest)
-				time.Sleep(2 * time.Second)
-				continue
+				select {
+				case <-time.After(2 * time.Second):
+					continue
+				case <-ctx.Done():
+					return ctx.Err()
+				}
 			}
 			return fmt.Errorf("failed to download file after %d attempts: %w", r.config.Extranet.MaxRetries, err)
 		}

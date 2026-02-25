@@ -15,7 +15,7 @@ func main() {
 	host := "43.228.178.14"
 	port := 3313
 	username := "aspl6405"
-	password := "Arham@#2025"
+	password := "Mehta@#258"
 
 	// SSH client configuration
 	config := &ssh.ClientConfig{

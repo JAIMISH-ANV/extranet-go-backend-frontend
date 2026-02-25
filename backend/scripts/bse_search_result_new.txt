@@ -1,0 +1,45 @@
+﻿Connecting to SFTP server: 43.228.178.14:3313
+
+Available dates in CURRENCY/Common/DEC-2025:
+  - 18-12-2025
+  - 19-12-2025
+  - 20-12-2025
+  - 22-12-2025
+  - 23-12-2025
+Available dates in CURRENCY/Common/DEC-2025:
+  - 18-12-2025
+  - 19-12-2025
+  - 20-12-2025
+  - 22-12-2025
+  - 23-12-2025
+Available dates in FNO/Common/DEC-2025:
+  - 18-12-2025
+  - 19-12-2025
+  - 20-12-2025
+  - 22-12-2025
+  - 23-12-2025
+Available dates in FNO/Common/DEC-2025:
+  - 18-12-2025
+  - 19-12-2025
+  - 20-12-2025
+  - 22-12-2025
+  - 23-12-2025
+Available dates in EQ/Common/DEC-2025:
+  - 23-12-2025
+  - 18-12-2025
+  - 19-12-2025
+  - 22-12-2025
+Available dates in EQ/Common/DEC-2025:
+  - 23-12-2025
+  - 18-12-2025
+  - 19-12-2025
+  - 22-12-2025
+
+
+=== Testing specific file paths ===
+FAILED: Common/DEC-2025/16-12-2025/BSERISK_Delta_20251216-00.csv -> file does not exist
+FAILED: CURRENCY/Common/DEC-2025/16-12-2025/BSERISK_Delta_20251216-00.csv -> file does not exist
+FAILED: FNO/Common/DEC-2025/16-12-2025/BSERISK_Delta_20251216-00.csv -> file does not exist
+FAILED: EQ/Common/DEC-2025/16-12-2025/BSERISK_Delta_20251216-00.csv -> file does not exist
+
+=== DONE ===
